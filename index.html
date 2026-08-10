@@ -1,327 +1,289 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Play handcrafted strategy, card, and action games in your browser on ChanBlake Games.">
-  <meta name="theme-color" content="#f4f1ea">
-  <title>ChanBlake Games</title>
-  <link rel="stylesheet" href="styles.css?v=5">
-  <style>
-    .shogi-preview {
-      background-color: #d9a85f;
-      background-image:
-        linear-gradient(rgba(78,45,20,.55) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(78,45,20,.55) 1px, transparent 1px);
-      background-size: 42px 42px;
-    }
-    .shogi-mini {
-      position: absolute;
-      z-index: 2;
-      width: 48px;
-      height: 55px;
-      clip-path: polygon(50% 0,100% 18%,91% 100%,9% 100%,0 18%);
-      background: linear-gradient(145deg,#f7ce87,#dca252);
-      display: grid;
-      place-items: center;
-      color: #342216;
-      font-family: "Yu Mincho","Hiragino Mincho ProN",serif;
-      font-size: 1.55rem;
-      font-weight: 900;
-      box-shadow: 0 5px 10px rgba(70,40,17,.25);
-    }
-    .shogi-mini.enemy { transform: rotate(180deg); }
-    .sh1 { left: 18%; top: 22%; } .sh2 { left: 42%; top: 22%; }
-    .sh3 { left: 67%; top: 22%; } .sh4 { left: 29%; top: 60%; }
-    .sh5 { left: 54%; top: 60%; color:#a42f27; } .sh6 { left: 78%; top: 60%; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Play handcrafted strategy, card, and action games in your browser on ChanBlake Games.">
+<meta name="theme-color" content="#f4f1ea">
+<title>ChanBlake Games</title>
+<link rel="stylesheet" href="styles.css?v=5">
+<style>
+.shogi-preview {
+background-color: #d9a85f;
+background-image:
+linear-gradient(rgba(78,45,20,.55) 1px, transparent 1px),
+linear-gradient(90deg, rgba(78,45,20,.55) 1px, transparent 1px);
+background-size: 42px 42px;
+}
+.shogi-mini {
+position: absolute;
+z-index: 2;
+width: 48px;
+height: 55px;
+clip-path: polygon(50% 0,100% 18%,91% 100%,9% 100%,0 18%);
+background: linear-gradient(145deg,#f7ce87,#dca252);
+display: grid;
+place-items: center;
+color: #342216;
+font-family: "Yu Mincho","Hiragino Mincho ProN",serif;
+font-size: 1.55rem;
+font-weight: 900;
+box-shadow: 0 5px 10px rgba(70,40,17,.25);
+}
+.shogi-mini.enemy { transform: rotate(180deg); }
+.sh1 { left: 18%; top: 22%; } .sh2 { left: 42%; top: 22%; }
+.sh3 { left: 67%; top: 22%; } .sh4 { left: 29%; top: 60%; }
+.sh5 { left: 54%; top: 60%; color:#a42f27; } .sh6 { left: 78%; top: 60%; }
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="/" aria-label="ChanBlake Games home">
-      <span class="brand-mark" aria-hidden="true">
-        <span></span><span></span><span></span><span></span>
-      </span>
-      <span>ChanBlake Games</span>
-    </a>
-    <nav class="nav-links" aria-label="Game categories">
-      <a class="nav-link" href="#board-games">Board games</a>
-      <a class="nav-link" href="#single-player">Single player</a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero" aria-labelledby="page-title">
-      <p class="eyebrow">QUICK GAMES. REAL OPPONENTS.</p>
-      <h1 id="page-title">Pick a game.<br>Start playing.</h1>
-      <p class="hero-copy">Handcrafted browser games built for quick matches, solo runs, local play, and AI opponents.</p>
-      <a class="primary-button" href="#games">Browse games <span aria-hidden="true">↓</span></a>
-    </section>
-
-    <section class="library" id="games" aria-labelledby="games-heading">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">GAME LIBRARY</p>
-          <h2 id="games-heading">Choose how you play</h2>
-        </div>
-        <p class="game-count">13 games</p>
-      </div>
-
-      <nav class="category-nav" aria-label="Browse the game library">
-        <a class="category-link" href="#board-games">
-          <span class="category-icon board-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-          <span><strong>Board games</strong><small>Strategy, classics, and quick matches</small></span>
-          <b aria-hidden="true">9&nbsp; →</b>
-        </a>
-        <a class="category-link" href="#single-player">
-          <span class="category-icon solo-icon" aria-hidden="true">◆</span>
-          <span><strong>Single player</strong><small>Solo runs, high scores, and progression</small></span>
-          <b aria-hidden="true">4&nbsp; →</b>
-        </a>
-      </nav>
-
-      <section class="game-category" id="board-games" aria-labelledby="board-games-heading">
-        <div class="category-heading">
-          <div>
-            <p class="eyebrow">HEAD-TO-HEAD &amp; AI</p>
-            <h2 id="board-games-heading">Board games</h2>
-            <p>Familiar rules, thoughtful strategy, and matches you can finish on a break.</p>
-          </div>
-          <span class="category-count">9 games</span>
-        </div>
-
-        <div class="game-grid board-game-grid">
-        <a class="game-card featured" href="/pente/" aria-label="Play Pente">
-          <div class="game-preview pente-preview" aria-hidden="true">
-            <span class="piece black p1"></span>
-            <span class="piece white p2"></span>
-            <span class="piece black p3"></span>
-            <span class="piece white p4"></span>
-            <span class="piece black p5"></span>
-          </div>
-          <div class="game-details">
-            <div class="game-meta"><span>Strategy</span><span>2 players</span></div>
-            <h3>Pente</h3>
-            <p>Build a line of five or capture five pairs before your opponent.</p>
-            <span class="play-button">Play now <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
-
-        <a class="game-card" href="/chess/" aria-label="Play Chess">
-          <div class="game-preview chess-preview" aria-hidden="true">
-            <span class="chess-piece rook">♜</span>
-            <span class="chess-piece knight">♞</span>
-            <span class="chess-piece king">♚</span>
-            <span class="chess-piece pawn">♟</span>
-          </div>
-          <div class="game-details">
-            <div class="game-meta"><span>Classic</span><span>2 players</span></div>
-            <h3>Chess</h3>
-            <p>Outthink your opponent and trap the king in checkmate.</p>
-            <span class="play-button">Play now <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
-
-        <a class="game-card" href="/shogi/" aria-label="Play Shogi">
-          <div class="game-preview shogi-preview" aria-hidden="true">
-            <span class="new-badge">New</span>
-            <span class="shogi-mini enemy sh1">香</span><span class="shogi-mini enemy sh2">王</span><span class="shogi-mini enemy sh3">飛</span>
-            <span class="shogi-mini sh4">歩</span><span class="shogi-mini sh5">と</span><span class="shogi-mini sh6">角</span>
-          </div>
-          <div class="game-details">
-            <div class="game-meta"><span>Strategy</span><span>1–2 players</span></div>
-            <h3>Shogi</h3>
-            <p>Capture, promote, and drop pieces back onto the board in Japanese chess.</p>
-            <span class="play-button">Play now <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
-
-        <a class="game-card" href="/checkers/" aria-label="Play Checkers">
-          <div class="game-preview checkers-preview" aria-hidden="true">
-            <span class="checker red c1"></span><span class="checker dark c2"></span>
-            <span class="checker red c3"></span><span class="checker dark c4"></span>
-            <span class="checker red kinged c5"></span>
-          </div>
-          <div class="game-details">
-            <div class="game-meta"><span>Classic</span><span>2 players</span></div>
-            <h3>Checkers</h3>
-            <p>Jump, capture, and crown your way across the board.</p>
-            <span class="play-button">Play now <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
-
-        <a class="game-card" href="/four-in-a-row/" aria-label="Play Four in a Row">
-          <div class="game-preview connect-preview" aria-hidden="true">
-            <span class="disc yellow d1"></span><span class="disc red d2"></span>
-            <span class="disc yellow d3"></span><span class="disc red d4"></span>
-            <span class="disc yellow d5"></span><span class="disc red d6"></span>
-            <span class="disc yellow d7"></span>
-          </div>
-          <div class="game-details">
-            <div class="game-meta"><span>Quick</span><span>2 players</span></div>
-            <h3>Four in a Row</h3>
-            <p>Drop your pieces and connect four before the board fills up.</p>
-            <span class="play-button">Play now <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
-
-        <a class="game-card" href="/reversi/" aria-label="Play Reversi">
-          <div class="game-preview reversi-preview" aria-hidden="true">
-            <span class="reversi-piece light r1"></span><span class="reversi-piece dark r2"></span>
-            <span class="reversi-piece dark r3"></span><span class="reversi-piece light r4"></span>
-            <span class="reversi-piece dark r5"></span><span class="reversi-piece light r6"></span>
-          </div>
-          <div class="game-details">
-            <div class="game-meta"><span>Strategy</span><span>2 players</span></div>
-            <h3>Reversi</h3>
-            <p>Surround opposing pieces and flip the board in your favor.</p>
-            <span class="play-button">Play now <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
-
-        <a class="game-card" href="/gomoku/" aria-label="Play Gomoku">
-          <div class="game-preview gomoku-preview" aria-hidden="true">
-            <span class="piece black g1"></span><span class="piece white g2"></span>
-            <span class="piece black g3"></span><span class="piece white g4"></span>
-            <span class="piece black g5"></span><span class="piece white g6"></span>
-          </div>
-          <div class="game-details">
-            <div class="game-meta"><span>Strategy</span><span>2 players</span></div>
-            <h3>Gomoku</h3>
-            <p>Claim intersections and create an unbroken line of five.</p>
-            <span class="play-button">Play now <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
-
-        <a class="game-card" href="/mancala/" aria-label="Play Mancala">
-          <div class="game-preview mancala-preview" aria-hidden="true">
-            <span class="store left-store"></span><span class="store right-store"></span>
-            <span class="pit m1"></span><span class="pit m2"></span><span class="pit m3"></span>
-            <span class="pit m4"></span><span class="pit m5"></span><span class="pit m6"></span>
-            <span class="seed s1"></span><span class="seed s2"></span><span class="seed s3"></span>
-            <span class="seed s4"></span><span class="seed s5"></span><span class="seed s6"></span>
-          </div>
-          <div class="game-details">
-            <div class="game-meta"><span>Classic</span><span>2 players</span></div>
-            <h3>Mancala</h3>
-            <p>Sow your stones wisely and collect more than your opponent.</p>
-            <span class="play-button">Play now <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
-
-        <a class="game-card" href="/dots-and-boxes/" aria-label="Play Dots and Boxes">
-          <div class="game-preview dots-preview" aria-hidden="true">
-            <span class="dot q1"></span><span class="dot q2"></span><span class="dot q3"></span>
-            <span class="dot q4"></span><span class="dot q5"></span><span class="dot q6"></span>
-            <span class="dot q7"></span><span class="dot q8"></span><span class="dot q9"></span>
-            <span class="line horizontal l1"></span><span class="line vertical l2"></span>
-            <span class="line horizontal l3"></span><span class="line vertical l4"></span>
-            <span class="box-fill"></span>
-          </div>
-          <div class="game-details">
-            <div class="game-meta"><span>Quick</span><span>2 players</span></div>
-            <h3>Dots &amp; Boxes</h3>
-            <p>Complete squares, keep your turn, and claim the most territory.</p>
-            <span class="play-button">Play now <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
-        </div>
-      </section>
-
-      <section class="game-category" id="single-player" aria-labelledby="single-player-heading">
-        <div class="category-heading">
-          <div>
-            <p class="eyebrow">YOUR RUN. YOUR SCORE.</p>
-            <h2 id="single-player-heading">Single player games</h2>
-            <p>Jump into a quick round, chase a better run, or build power over time.</p>
-          </div>
-          <span class="category-count">4 games</span>
-        </div>
-
-        <div class="game-grid single-player-grid">
-          <a class="game-card" href="/junkyard-empire/" aria-label="Play Junkyard Empire">
-            <div class="game-preview junkyard-preview" aria-hidden="true">
-              <span class="new-badge">New</span>
-              <span class="jy-lift jy-lift-left"></span>
-              <span class="jy-lift jy-lift-right"></span>
-              <span class="jy-car"><i></i></span>
-              <span class="jy-mechanic"><i></i></span>
-              <span class="jy-spark jy-spark-one"></span>
-              <span class="jy-spark jy-spark-two"></span>
-              <span class="jy-smoke jy-smoke-one"></span>
-              <span class="jy-smoke jy-smoke-two"></span>
-            </div>
-            <div class="game-details">
-              <div class="game-meta"><span>Simulation</span><span>1 player</span><span>Progression</span></div>
-              <h3>Junkyard Empire</h3>
-              <p>Hunt auction bargains, uncover hidden faults, rebuild cars, test-drive them, and grow your shop.</p>
-              <span class="play-button">Open the garage <span aria-hidden="true">→</span></span>
-            </div>
-          </a>
-
-          <a class="game-card featured" href="/emberfall/" aria-label="Play Emberfall: Last Light">
-            <div class="game-preview emberfall-preview" aria-hidden="true">
-              <span class="ef-moon"></span>
-              <span class="ef-husk ef-husk-one"></span>
-              <span class="ef-husk ef-husk-two"></span>
-              <span class="ef-hero"><i></i></span>
-              <span class="ef-bolt ef-bolt-one"></span>
-              <span class="ef-bolt ef-bolt-two"></span>
-              <span class="ef-ember ef-ember-one"></span>
-              <span class="ef-ember ef-ember-two"></span>
-              <span class="ef-ember ef-ember-three"></span>
-            </div>
-            <div class="game-details">
-              <div class="game-meta"><span>Action</span><span>1 player</span><span>Progression</span></div>
-              <h3>Emberfall</h3>
-              <p>Cross three haunted stages, break their bosses, and carry permanent upgrades home.</p>
-              <span class="play-button">Enter the night <span aria-hidden="true">→</span></span>
-            </div>
-          </a>
-
-          <a class="game-card" href="/blackjack/" aria-label="Play Blackjack">
-            <div class="game-preview blackjack-preview" aria-hidden="true">
-              <span class="bj-card bj-back"></span>
-              <span class="bj-card bj-ace"><b>A</b><i>♠</i></span>
-              <span class="bj-card bj-king"><b>K</b><i>♥</i></span>
-              <span class="bj-chip bj-chip-one">25</span>
-              <span class="bj-chip bj-chip-two">100</span>
-            </div>
-            <div class="game-details">
-              <div class="game-meta"><span>Cards</span><span>1 player</span></div>
-              <h3>Blackjack</h3>
-              <p>Manage your fake-chip bankroll and beat the dealer to 21.</p>
-              <span class="play-button">Play now <span aria-hidden="true">→</span></span>
-            </div>
-          </a>
-
-          <a class="game-card" href="/canopy-run/" aria-label="Play Canopy Run">
-            <div class="game-preview canopy-preview" aria-hidden="true">
-              <span class="cr-sun"></span>
-              <span class="cr-vine cr-vine-one"></span>
-              <span class="cr-vine cr-vine-two"></span>
-              <span class="cr-branch cr-branch-one"></span>
-              <span class="cr-branch cr-branch-two"></span>
-              <span class="cr-runner"><i></i></span>
-              <span class="cr-leaf cr-leaf-one"></span>
-              <span class="cr-leaf cr-leaf-two"></span>
-              <span class="cr-leaf cr-leaf-three"></span>
-            </div>
-            <div class="game-details">
-              <div class="game-meta"><span>Arcade</span><span>1 player</span></div>
-              <h3>Canopy Run</h3>
-              <p>Race through a vibrant forest canopy and push your run farther each time.</p>
-              <span class="play-button">Start running <span aria-hidden="true">→</span></span>
-            </div>
-          </a>
-        </div>
-      </section>
-    </section>
-  </main>
-
-  <footer>
-    <p>ChanBlake Games</p>
-    <p>Pick a game and play.</p>
-  </footer>
+<header class="topbar">
+<a class="brand" href="/" aria-label="ChanBlake Games home">
+<span class="brand-mark" aria-hidden="true">
+<span></span><span></span><span></span><span></span>
+</span>
+<span>ChanBlake Games</span>
+</a>
+<nav class="nav-links" aria-label="Game categories">
+<a class="nav-link" href="#board-games">Board games</a>
+<a class="nav-link" href="#single-player">Single player</a>
+</nav>
+</header>
+<main>
+<section class="hero" aria-labelledby="page-title">
+<p class="eyebrow">QUICK GAMES. REAL OPPONENTS.</p>
+<h1 id="page-title">Pick a game.<br>Start playing.</h1>
+<p class="hero-copy">Handcrafted browser games built for quick matches, solo runs, local play, and AI opponents.</p>
+<a class="primary-button" href="#games">Browse games <span aria-hidden="true">↓</span></a>
+</section>
+<section class="library" id="games" aria-labelledby="games-heading">
+<div class="section-heading">
+<div>
+<p class="eyebrow">GAME LIBRARY</p>
+<h2 id="games-heading">Choose how you play</h2>
+</div>
+<p class="game-count">12 games</p>
+</div>
+<nav class="category-nav" aria-label="Browse the game library">
+<a class="category-link" href="#board-games">
+<span class="category-icon board-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span><strong>Board games</strong><small>Strategy, classics, and quick matches</small></span>
+<b aria-hidden="true">9&nbsp; →</b>
+</a>
+<a class="category-link" href="#single-player">
+<span class="category-icon solo-icon" aria-hidden="true">◆</span>
+<span><strong>Single player</strong><small>Solo runs, high scores, and progression</small></span>
+<b aria-hidden="true">3&nbsp; →</b>
+</a>
+</nav>
+<section class="game-category" id="board-games" aria-labelledby="board-games-heading">
+<div class="category-heading">
+<div>
+<p class="eyebrow">HEAD-TO-HEAD &amp; AI</p>
+<h2 id="board-games-heading">Board games</h2>
+<p>Familiar rules, thoughtful strategy, and matches you can finish on a break.</p>
+</div>
+<span class="category-count">9 games</span>
+</div>
+<div class="game-grid board-game-grid">
+<a class="game-card featured" href="/pente/" aria-label="Play Pente">
+<div class="game-preview pente-preview" aria-hidden="true">
+<span class="piece black p1"></span>
+<span class="piece white p2"></span>
+<span class="piece black p3"></span>
+<span class="piece white p4"></span>
+<span class="piece black p5"></span>
+</div>
+<div class="game-details">
+<div class="game-meta"><span>Strategy</span><span>2 players</span></div>
+<h3>Pente</h3>
+<p>Build a line of five or capture five pairs before your opponent.</p>
+<span class="play-button">Play now <span aria-hidden="true">→</span></span>
+</div>
+</a>
+<a class="game-card" href="/chess/" aria-label="Play Chess">
+<div class="game-preview chess-preview" aria-hidden="true">
+<span class="chess-piece rook">♜</span>
+<span class="chess-piece knight">♞</span>
+<span class="chess-piece king">♚</span>
+<span class="chess-piece pawn">♟</span>
+</div>
+<div class="game-details">
+<div class="game-meta"><span>Classic</span><span>2 players</span></div>
+<h3>Chess</h3>
+<p>Outthink your opponent and trap the king in checkmate.</p>
+<span class="play-button">Play now <span aria-hidden="true">→</span></span>
+</div>
+</a>
+<a class="game-card" href="/shogi/" aria-label="Play Shogi">
+<div class="game-preview shogi-preview" aria-hidden="true">
+<span class="new-badge">New</span>
+<span class="shogi-mini enemy sh1">香</span><span class="shogi-mini enemy sh2">王</span><span class="shogi-mini enemy sh3">飛</span>
+<span class="shogi-mini sh4">歩</span><span class="shogi-mini sh5">と</span><span class="shogi-mini sh6">角</span>
+</div>
+<div class="game-details">
+<div class="game-meta"><span>Strategy</span><span>1–2 players</span></div>
+<h3>Shogi</h3>
+<p>Capture, promote, and drop pieces back onto the board in Japanese chess.</p>
+<span class="play-button">Play now <span aria-hidden="true">→</span></span>
+</div>
+</a>
+<a class="game-card" href="/checkers/" aria-label="Play Checkers">
+<div class="game-preview checkers-preview" aria-hidden="true">
+<span class="checker red c1"></span><span class="checker dark c2"></span>
+<span class="checker red c3"></span><span class="checker dark c4"></span>
+<span class="checker red kinged c5"></span>
+</div>
+<div class="game-details">
+<div class="game-meta"><span>Classic</span><span>2 players</span></div>
+<h3>Checkers</h3>
+<p>Jump, capture, and crown your way across the board.</p>
+<span class="play-button">Play now <span aria-hidden="true">→</span></span>
+</div>
+</a>
+<a class="game-card" href="/four-in-a-row/" aria-label="Play Four in a Row">
+<div class="game-preview connect-preview" aria-hidden="true">
+<span class="disc yellow d1"></span><span class="disc red d2"></span>
+<span class="disc yellow d3"></span><span class="disc red d4"></span>
+<span class="disc yellow d5"></span><span class="disc red d6"></span>
+<span class="disc yellow d7"></span>
+</div>
+<div class="game-details">
+<div class="game-meta"><span>Quick</span><span>2 players</span></div>
+<h3>Four in a Row</h3>
+<p>Drop your pieces and connect four before the board fills up.</p>
+<span class="play-button">Play now <span aria-hidden="true">→</span></span>
+</div>
+</a>
+<a class="game-card" href="/reversi/" aria-label="Play Reversi">
+<div class="game-preview reversi-preview" aria-hidden="true">
+<span class="reversi-piece light r1"></span><span class="reversi-piece dark r2"></span>
+<span class="reversi-piece dark r3"></span><span class="reversi-piece light r4"></span>
+<span class="reversi-piece dark r5"></span><span class="reversi-piece light r6"></span>
+</div>
+<div class="game-details">
+<div class="game-meta"><span>Strategy</span><span>2 players</span></div>
+<h3>Reversi</h3>
+<p>Surround opposing pieces and flip the board in your favor.</p>
+<span class="play-button">Play now <span aria-hidden="true">→</span></span>
+</div>
+</a>
+<a class="game-card" href="/gomoku/" aria-label="Play Gomoku">
+<div class="game-preview gomoku-preview" aria-hidden="true">
+<span class="piece black g1"></span><span class="piece white g2"></span>
+<span class="piece black g3"></span><span class="piece white g4"></span>
+<span class="piece black g5"></span><span class="piece white g6"></span>
+</div>
+<div class="game-details">
+<div class="game-meta"><span>Strategy</span><span>2 players</span></div>
+<h3>Gomoku</h3>
+<p>Claim intersections and create an unbroken line of five.</p>
+<span class="play-button">Play now <span aria-hidden="true">→</span></span>
+</div>
+</a>
+<a class="game-card" href="/mancala/" aria-label="Play Mancala">
+<div class="game-preview mancala-preview" aria-hidden="true">
+<span class="store left-store"></span><span class="store right-store"></span>
+<span class="pit m1"></span><span class="pit m2"></span><span class="pit m3"></span>
+<span class="pit m4"></span><span class="pit m5"></span><span class="pit m6"></span>
+<span class="seed s1"></span><span class="seed s2"></span><span class="seed s3"></span>
+<span class="seed s4"></span><span class="seed s5"></span><span class="seed s6"></span>
+</div>
+<div class="game-details">
+<div class="game-meta"><span>Classic</span><span>2 players</span></div>
+<h3>Mancala</h3>
+<p>Sow your stones wisely and collect more than your opponent.</p>
+<span class="play-button">Play now <span aria-hidden="true">→</span></span>
+</div>
+</a>
+<a class="game-card" href="/dots-and-boxes/" aria-label="Play Dots and Boxes">
+<div class="game-preview dots-preview" aria-hidden="true">
+<span class="dot q1"></span><span class="dot q2"></span><span class="dot q3"></span>
+<span class="dot q4"></span><span class="dot q5"></span><span class="dot q6"></span>
+<span class="dot q7"></span><span class="dot q8"></span><span class="dot q9"></span>
+<span class="line horizontal l1"></span><span class="line vertical l2"></span>
+<span class="line horizontal l3"></span><span class="line vertical l4"></span>
+<span class="box-fill"></span>
+</div>
+<div class="game-details">
+<div class="game-meta"><span>Quick</span><span>2 players</span></div>
+<h3>Dots &amp; Boxes</h3>
+<p>Complete squares, keep your turn, and claim the most territory.</p>
+<span class="play-button">Play now <span aria-hidden="true">→</span></span>
+</div>
+</a>
+</div>
+</section>
+<section class="game-category" id="single-player" aria-labelledby="single-player-heading">
+<div class="category-heading">
+<div>
+<p class="eyebrow">YOUR RUN. YOUR SCORE.</p>
+<h2 id="single-player-heading">Single player games</h2>
+<p>Jump into a quick round, chase a better run, or build power over time.</p>
+</div>
+<span class="category-count">3 games</span>
+</div>
+<div class="game-grid single-player-grid">
+<a class="game-card featured" href="/emberfall/" aria-label="Play Emberfall: Last Light">
+<div class="game-preview emberfall-preview" aria-hidden="true">
+<span class="ef-moon"></span>
+<span class="ef-husk ef-husk-one"></span>
+<span class="ef-husk ef-husk-two"></span>
+<span class="ef-hero"><i></i></span>
+<span class="ef-bolt ef-bolt-one"></span>
+<span class="ef-bolt ef-bolt-two"></span>
+<span class="ef-ember ef-ember-one"></span>
+<span class="ef-ember ef-ember-two"></span>
+<span class="ef-ember ef-ember-three"></span>
+</div>
+<div class="game-details">
+<div class="game-meta"><span>Action</span><span>1 player</span><span>Progression</span></div>
+<h3>Emberfall</h3>
+<p>Cross three haunted stages, break their bosses, and carry permanent upgrades home.</p>
+<span class="play-button">Enter the night <span aria-hidden="true">→</span></span>
+</div>
+</a>
+<a class="game-card" href="/blackjack/" aria-label="Play Blackjack">
+<div class="game-preview blackjack-preview" aria-hidden="true">
+<span class="bj-card bj-back"></span>
+<span class="bj-card bj-ace"><b>A</b><i>♠</i></span>
+<span class="bj-card bj-king"><b>K</b><i>♥</i></span>
+<span class="bj-chip bj-chip-one">25</span>
+<span class="bj-chip bj-chip-two">100</span>
+</div>
+<div class="game-details">
+<div class="game-meta"><span>Cards</span><span>1 player</span></div>
+<h3>Blackjack</h3>
+<p>Manage your fake-chip bankroll and beat the dealer to 21.</p>
+<span class="play-button">Play now <span aria-hidden="true">→</span></span>
+</div>
+</a>
+<a class="game-card" href="/canopy-run/" aria-label="Play Canopy Run">
+<div class="game-preview canopy-preview" aria-hidden="true">
+<span class="cr-sun"></span>
+<span class="cr-vine cr-vine-one"></span>
+<span class="cr-vine cr-vine-two"></span>
+<span class="cr-branch cr-branch-one"></span>
+<span class="cr-branch cr-branch-two"></span>
+<span class="cr-runner"><i></i></span>
+<span class="cr-leaf cr-leaf-one"></span>
+<span class="cr-leaf cr-leaf-two"></span>
+<span class="cr-leaf cr-leaf-three"></span>
+</div>
+<div class="game-details">
+<div class="game-meta"><span>Arcade</span><span>1 player</span></div>
+<h3>Canopy Run</h3>
+<p>Race through a vibrant forest canopy and push your run farther each time.</p>
+<span class="play-button">Start running <span aria-hidden="true">→</span></span>
+</div>
+</a>
+</div>
+</section>
+</section>
+</main>
+<footer>
+<p>ChanBlake Games</p>
+<p>Pick a game and play.</p>
+</footer>
 </body>
 </html>
